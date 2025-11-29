@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ad.size" content="width=300,height=600">
+    <title>Yucatán - Cenote VIP 300x600</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 300px;
+            height: 600px;
+            overflow: hidden;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            position: relative;
+            cursor: pointer;
+            background: #000;
+        }
+
+        #banner-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #background-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        #overlay-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.7) 100%);
+            z-index: 2;
+        }
+
+        #content-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px 25px 35px;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        #animated-text {
+            font-size: 26px;
+            font-weight: bold;
+            color: #FFFFFF;
+            line-height: 1.3;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.8);
+            letter-spacing: 0.8px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textReveal 1.2s ease-out 0.5s forwards;
+        }
+
+        @keyframes textReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #cta-button {
+            background-color: #FFFFFF;
+            color: #000000;
+            border: none;
+            padding: 14px 32px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+            margin-top: 20px;
+            letter-spacing: 1.2px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: buttonReveal 0.8s ease-out 1.2s forwards;
+        }
+
+        @keyframes buttonReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #cta-button:hover {
+            background-color: #f5f5f5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+        }
+
+        #cta-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        /* Fallback para navegadores que no soportan video */
+        #fallback-image {
+            display: none;
+        }
+
+        .no-video #fallback-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .no-video #background-video {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="banner-container">
+        <video id="background-video" autoplay muted loop playsinline>
+            <source src="yucatán 300x600.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <img id="fallback-image" src="cenote pareja 1.png" alt="Cenote VIP Yucatán">
+        
+        <div id="overlay-gradient"></div>
+        
+        <div id="content-wrapper">
+            <div id="animated-text">Recompensa el éxito con experiencias extraordinarias.</div>
+            <button id="cta-button">COTIZA TU EVENTO</button>
+        </div>
+    </div>
+
+    <script>
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // CLICKTAG DINÁMICO (DV360/CM360 READY)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function getParameterByName(name) {
+            name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+            var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+                results = regex.exec(window.location.search);
+            return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+        }
+
+        // Captura clickTag con variaciones de capitalización + fallback
+        var clickTag = getParameterByName('clickTag') || 
+                       getParameterByName('clickTAG') || 
+                       getParameterByName('ClickTag') ||
+                       getParameterByName('CLICKTAG') ||
+                       "https://visityucatan.com/about#contact-form";
+
+        window.clickTag = clickTag;
+        console.log('✅ ClickTag capturado:', clickTag);
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // VIDEO HANDLING
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        var video = document.getElementById('background-video');
+
+        // Detectar si el video falla al cargar
+        video.addEventListener('error', function() {
+            console.warn('⚠️ Video no disponible, usando imagen de respaldo');
+            document.body.classList.add('no-video');
+        });
+
+        // Intentar cargar y reproducir el video
+        video.addEventListener('loadeddata', function() {
+            console.log('✅ Video cargado correctamente');
+            video.play().catch(function(error) {
+                console.warn('⚠️ Autoplay bloqueado, usando imagen de respaldo:', error);
+                document.body.classList.add('no-video');
+            });
+        });
+
+        // Fallback: si después de 2 segundos el video no carga, usar imagen
+        setTimeout(function() {
+            if (video.readyState < 2) {
+                console.warn('⚠️ Video tardando mucho, usando imagen de respaldo');
+                document.body.classList.add('no-video');
+            }
+        }, 2000);
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // EVENT HANDLERS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function handleClick(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('🔗 Opening:', window.clickTag);
+            window.open(window.clickTag, '_blank');
+        }
+
+        // Click en el botón CTA
+        document.getElementById('cta-button').addEventListener('click', handleClick);
+
+        // Click en todo el banner (backup)
+        document.getElementById('banner-container').addEventListener('click', function(e) {
+            if (e.target.id !== 'cta-button') {
+                handleClick(e);
+            }
+        });
+
+        // Prevenir click derecho en producción
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        console.log('🎯 Banner 300x600 - Cenote VIP cargado correctamente');
+    </script>
+</body>
+</html>

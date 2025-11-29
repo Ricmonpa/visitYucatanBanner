@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ad.size" content="width=300,height=600">
+    <title>Yucatán - Infraestructura 300x600</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 300px;
+            height: 600px;
+            overflow: hidden;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            position: relative;
+            cursor: pointer;
+            background: #000;
+        }
+
+        #banner-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Slides Container */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .slide img,
+        .slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* Overlay Gradient */
+        .overlay-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.7) 100%);
+            z-index: 3;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .video-active .overlay-gradient {
+            opacity: 0;
+        }
+
+        /* Content Wrapper - ahora es clase */
+        .content-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px 25px 35px;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .animated-text {
+            font-size: 26px;
+            font-weight: bold;
+            color: #FFFFFF;
+            line-height: 1.3;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.8);
+            letter-spacing: 0.8px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .slide.active .animated-text {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.5s;
+        }
+
+        .cta-button {
+            background-color: #FFFFFF;
+            color: #000000;
+            border: none;
+            padding: 14px 32px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+            margin-top: 20px;
+            letter-spacing: 1.2px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .slide.active .cta-button {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 1s;
+        }
+
+        .cta-button:hover {
+            background-color: #f5f5f5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body>
+    <div id="banner-container">
+        <!-- Slide 1: Video -->
+        <div class="slide active">
+            <video autoplay muted loop playsinline>
+                <source src="yucatán 300x600.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Slide 2: Infraestructura -->
+        <div class="slide">
+            <img src="turismo negocios yucatan.png" alt="Infraestructura Yucatán">
+            <div class="content-wrapper">
+                <div class="animated-text">Negocios que trascienden en recintos de vanguardia.</div>
+                <button class="cta-button">COTIZA TU EVENTO</button>
+            </div>
+        </div>
+
+        <!-- Slide 3: Haciendas -->
+        <div class="slide">
+            <img src="Boda Yucatan Hda.png" alt="Haciendas Yucatán">
+            <div class="content-wrapper">
+                <div class="animated-text">Escenarios legendarios para eventos inolvidables.</div>
+                <button class="cta-button">COTIZA TU EVENTO</button>
+            </div>
+        </div>
+
+        <!-- Slide 4: Cenote VIP 1 -->
+        <div class="slide">
+            <img src="cenote pareja 1.png" alt="Cenote VIP Yucatán">
+            <div class="content-wrapper">
+                <div class="animated-text">Recompensa el éxito con experiencias extraordinarias.</div>
+                <button class="cta-button">COTIZA TU EVENTO</button>
+            </div>
+        </div>
+
+        <!-- Slide 5: Chichén Itzá -->
+        <div class="slide">
+            <img src="chichen.jpg" alt="Chichén Itzá Yucatán">
+            <div class="content-wrapper">
+                <div class="animated-text">Aquí, cada encuentro se convierte en una experiencia extraordinaria.</div>
+                <button class="cta-button">COTIZA TU EVENTO</button>
+            </div>
+        </div>
+
+        <!-- Slide 6: Actividades -->
+        <div class="slide">
+            <img src="Actividades Turismo.png" alt="Actividades Yucatán">
+            <div class="content-wrapper">
+                <div class="animated-text">Negocios que trascienden en recintos de vanguardia.</div>
+                <button class="cta-button">COTIZA TU EVENTO</button>
+            </div>
+        </div>
+
+        <div class="overlay-gradient"></div>
+    </div>
+
+    <script>
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // CLICKTAG DINÁMICO (DV360/CM360 READY)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function getParameterByName(name) {
+            name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+            var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+                results = regex.exec(window.location.search);
+            return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+        }
+
+        var clickTag = getParameterByName('clickTag') || 
+                       getParameterByName('clickTAG') || 
+                       getParameterByName('ClickTag') ||
+                       getParameterByName('CLICKTAG') ||
+                       "https://visityucatan.com/about#contact-form";
+
+        window.clickTag = clickTag;
+        console.log('✅ ClickTag capturado:', clickTag);
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // SLIDESHOW AUTOMÁTICO
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        var bannerContainer = document.getElementById('banner-container');
+        var slides = document.querySelectorAll('.slide');
+        var currentSlide = 0;
+        var slideInterval = 4000; // 4 segundos por slide
+        var slideshowInterval;
+
+        // Ocultar overlay al inicio (video activo)
+        bannerContainer.classList.add('video-active');
+
+        function nextSlide() {
+            // Ocultar slide actual
+            slides[currentSlide].classList.remove('active');
+            
+            // Avanzar al siguiente
+            currentSlide = (currentSlide + 1) % slides.length;
+            
+            // Mostrar nuevo slide
+            slides[currentSlide].classList.add('active');
+            
+            // Mostrar/ocultar overlay según el slide activo
+            if (currentSlide === 0) {
+                bannerContainer.classList.add('video-active');
+                var video = slides[currentSlide].querySelector('video');
+                if (video) {
+                    video.currentTime = 0;
+                    video.play().catch(function(e) {
+                        console.warn('Video autoplay bloqueado:', e);
+                    });
+                }
+            } else {
+                bannerContainer.classList.remove('video-active');
+            }
+        }
+
+        // Iniciar slideshow después de que se cargue el primer slide
+        function startSlideshow() {
+            slideshowInterval = setInterval(nextSlide, slideInterval);
+        }
+
+        // Iniciar después de 3 segundos (para que el video se reproduzca primero)
+        setTimeout(startSlideshow, 3000);
+
+        // Pausar slideshow al hacer hover (opcional)
+        bannerContainer.addEventListener('mouseenter', function() {
+            if (slideshowInterval) {
+                clearInterval(slideshowInterval);
+            }
+        });
+
+        bannerContainer.addEventListener('mouseleave', function() {
+            startSlideshow();
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // VIDEO HANDLING
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        var firstVideo = document.querySelector('.slide.active video');
+        if (firstVideo) {
+            firstVideo.addEventListener('loadeddata', function() {
+                console.log('✅ Video cargado correctamente');
+                firstVideo.play().catch(function(error) {
+                    console.warn('⚠️ Autoplay bloqueado:', error);
+                });
+            });
+
+            firstVideo.addEventListener('error', function() {
+                console.warn('⚠️ Error al cargar video');
+            });
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // EVENT HANDLERS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function handleClick(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('🔗 Opening:', window.clickTag);
+            window.open(window.clickTag, '_blank');
+        }
+
+        // Click en botones CTA
+        var ctaButtons = document.querySelectorAll('.cta-button');
+        ctaButtons.forEach(function(button) {
+            button.addEventListener('click', handleClick);
+        });
+
+        // Click en todo el banner
+        document.getElementById('banner-container').addEventListener('click', function(e) {
+            if (e.target.className !== 'cta-button' && e.target.tagName !== 'BUTTON') {
+                handleClick(e);
+            }
+        });
+
+        // Prevenir click derecho
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        console.log('🎯 Banner 300x600 - Slideshow cargado correctamente');
+        console.log('📊 Total de slides:', slides.length);
+    </script>
+</body>
+</html>
